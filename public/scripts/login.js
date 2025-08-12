@@ -62,7 +62,7 @@ function signinSubmit(e) {
 
 signin_submit.addEventListener("click", signinSubmit);
 signin_input.addEventListener("keydown", e => {
-  if (e.key === "Enter") signinSubmit();
+  if (e.key === "Enter") signinSubmit(e);
 });
 
 window.addEventListener("DOMContentLoaded", () => {

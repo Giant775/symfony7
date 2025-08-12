@@ -57,7 +57,7 @@ class RegistrationControllerTest extends WebTestCase
         self::assertCount(1, $messages = $this->getMailerMessages());
 
         $mailFrom = $_ENV['MAIL_FROM'] ?? 'default@example.com';
-        
+
         self::assertEmailAddressContains($messages[0], 'from', $mailFrom);
         self::assertEmailAddressContains($messages[0], 'to', 'me@example.com');
         self::assertEmailTextBodyContains($messages[0], 'This link will expire in 1 hour.');
@@ -72,7 +72,7 @@ class RegistrationControllerTest extends WebTestCase
         $messageBody = $templatedEmail->getHtmlBody();
         self::assertIsString($messageBody);
 
-        preg_match('#(http://localhost/verify/email.+)">#', $messageBody, $resetLink);
+        preg_match('#(https?://[^/]+/verify/email[^\s">]+)#', $messageBody, $resetLink);
 
         // "Click" the link and see if the user is verified
         $this->client->request('GET', $resetLink[1]);

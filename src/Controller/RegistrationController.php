@@ -14,12 +14,18 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use SymfonyCasts\Bundle\VerifyEmail\Exception\VerifyEmailExceptionInterface;
 use Symfony\Component\HttpFoundation\Session\SessionInterface;
+use Symfony\Component\DependencyInjection\ParameterBag\ParameterBagInterface;
 
 class RegistrationController extends AbstractController
 {
     private string $mailFrom;
-    public function __construct(private readonly EmailVerifier $emailVerifier) {
-        $this->mailFrom = $_ENV['MAIL_FROM'] ?? 'default@example.com';
+    public function __construct(
+         readonly EmailVerifier $emailVerifier, 
+         ParameterBagInterface $parameterBag
+    ) {
+        $this->mailFrom = $parameterBag->has('env(MAIL_FROM)')
+            ? $parameterBag->get('env(MAIL_FROM)')
+            : 'default@example.com';
     }
 
     #[Route('/register', name: 'app_register')]

@@ -1,0 +1,84 @@
+{# templates/index.html.twig #}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/svg+xml" href="{{ asset('images/favicon.svg') }}">
+  <link rel="stylesheet" href="{{ asset('styles/styles.css') }}">
+  <title>Kvaala - Lifestyle & Career</title>
+</head>
+<body>
+
+  {% if registrationForm is defined %}
+  {{ form_start(registrationForm, { 
+      action: path('app_register'), 
+      attr: { novalidate: 'novalidate' } 
+    }) }}
+  <div class="login-overlay" id="signin-overlay" style="display:none;">
+    <div class="login-modal">
+      <div class="login-modal-header">
+        <img src="{{ asset('images/logo.svg') }}" alt="Kvaala - We create emotions" class="login-logo" loading="lazy">
+        <p class="login-desc">
+          {% for flash_error in app.flashes('verify_email_error') %}
+              <div class="alert alert-danger" role="alert">{{ flash_error }}</div>
+          {% endfor %}
+        </p>
+      </div>
+      <div class="login-modal-body">
+        
+          <div class="login-input-group">
+            {{ form_widget(registrationForm.user_email, {
+              attr: {
+                  class: 'login-input',
+                  placeholder: 'Email',
+                  autofocus: true
+              }
+            }) }} 
+          </div>
+          {{ form_rest(registrationForm) }} {# includes CSRF token and hidden fields #}
+          <button type="submit" class="login-submit" id="signin-btn">Sign In</button>
+      </div>
+    </div>
+  </div>
+  {{ form_end(registrationForm) }}
+  {% endif %}
+
+  <div id="main-content-blur">
+    <div class="main-container">
+      <header class="header">
+        <div class="logo">
+          <a href="/"><img src="{{ asset('images/logo.svg') }}" alt="Kvaala - We create emotions"></a>
+        </div>
+        {% if user_email %} 
+          <div class="user-info">
+            <div class="user-details">
+                <span class="user-name">{{user_email}}</span>
+                <span class="user-desc">Happy to hear from you!</span>
+                <a class="user-desc" href="/logout">Logout</a>
+            </div>
+            <img src="./images/mask.png" alt="Avatar" loading="lazy" class="user-avatar">
+          </div>
+        {% else %}
+          <nav class="navbar" aria-label="Main Site Navigation">
+              <h2 class="nav-heading">Main Site Navigation</h2>
+              <ul class="nav-list">
+                  <li class="nav-item">
+                      <a href="#" class="nav-link" onclick="showSigninModal();">Sign in</a>
+                  </li>
+              </ul>
+          </nav>
+        {% endif %}
+      </header>
+
+      {# All cards are included here directly, unchanged from HTML #}
+      {% include 'cards.html.twig' %}
+
+      <p class="footer-text">Kvaala is a trademark owned by Kristjan Kure</p>
+    </div>
+  </div>
+
+  <script src="{{ asset('scripts/login.js') }}" defer></script>
+  <script src="{{ asset('scripts/email-obfuscation.js') }}" defer></script>
+</body>
+</html>

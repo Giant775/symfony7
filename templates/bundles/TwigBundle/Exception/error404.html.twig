@@ -1,0 +1,39 @@
+{# templates/bundles/TwigBundle/Exception/error404.html.twig #}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>404 - Page Not Found</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #ff6c00;
+            color: white;
+            text-align: center;
+            padding: 100px 20px;
+        }
+        h1 {
+            font-size: 72px;
+            margin-bottom: 20px;
+        }
+        p {
+            font-size: 24px;
+            margin-bottom: 40px;
+        }
+        a {
+            color: white;
+            font-weight: bold;
+            text-decoration: underline;
+            font-size: 18px;
+        }
+        a:hover {
+            color: #ffc26e;
+        }
+    </style>
+</head>
+<body>
+    <h1>404</h1>
+    <p>Oops! The page you requested was not found.</p>
+    <p><a href="{{ path('app_home') }}">Return to Home</a></p>
+</body>
+</html>

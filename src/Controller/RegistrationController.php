@@ -126,7 +126,7 @@ class RegistrationController extends AbstractController
         } catch (VerifyEmailExceptionInterface $exception) {
             $this->addFlash('verify_email_error', $exception->getReason());
 
-             if ($request->isXmlHttpRequest()) {
+            if ($request->isXmlHttpRequest()) {
                 return $this->json([
                     'success' => false,
                     'error' => $exception->getReason()
@@ -138,7 +138,7 @@ class RegistrationController extends AbstractController
         // @TODO Change the redirect on success and handle or remove the flash message in your templates
         $this->addFlash('success', 'Your email address has been verified.');
 
-         if ($request->isXmlHttpRequest()) {
+        if ($request->isXmlHttpRequest()) {
             return $this->json(['success' => true]);
         }
 

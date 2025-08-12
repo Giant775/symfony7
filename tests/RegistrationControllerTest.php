@@ -55,7 +55,10 @@ class RegistrationControllerTest extends WebTestCase
         self::assertEmailCount(1);
 
         self::assertCount(1, $messages = $this->getMailerMessages());
-        self::assertEmailAddressContains($messages[0], 'from', 'kristjan.kure.1@gmail.com');
+
+        $mailFrom = $_ENV['MAIL_FROM'] ?? 'default@example.com';
+        
+        self::assertEmailAddressContains($messages[0], 'from', $mailFrom);
         self::assertEmailAddressContains($messages[0], 'to', 'me@example.com');
         self::assertEmailTextBodyContains($messages[0], 'This link will expire in 1 hour.');
 

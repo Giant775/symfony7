@@ -10,7 +10,7 @@ enum PayingPeriod: string
 {
     case Daily  = 'Daily';
     case Weekly = 'Weekly';
-    case Monthl = 'Monthl';
+    case Monthl = 'Monthly';
     case Yearly = 'Yearly';
 }
 

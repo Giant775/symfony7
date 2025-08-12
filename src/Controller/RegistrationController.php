@@ -17,8 +17,10 @@ use Symfony\Component\HttpFoundation\Session\SessionInterface;
 
 class RegistrationController extends AbstractController
 {
-
-    public function __construct(private readonly EmailVerifier $emailVerifier) {}
+    private string $mailFrom;
+    public function __construct(private readonly EmailVerifier $emailVerifier) {
+        $this->mailFrom = $_ENV['MAIL_FROM'] ?? 'default@example.com';
+    }
 
     #[Route('/register', name: 'app_register')]
     public function register(Request $request,
@@ -62,7 +64,7 @@ class RegistrationController extends AbstractController
                     'app_verify_email',
                     $targetUser,
                     (new TemplatedEmail())
-                        ->from('noreply@kvaala.com') // (typo fixed)
+                        ->from($this->mailFrom)
                         ->to($email)
                         ->subject('Please Confirm your Email')
                         ->htmlTemplate(!$existingUser ? 
@@ -76,7 +78,7 @@ class RegistrationController extends AbstractController
                     'app_verify_email',
                     $existingUser, // <— important, not $user
                     (new TemplatedEmail())
-                        ->from('noreply@kvaala.com')
+                        ->from($this->mailFrom)
                         ->to($email)
                         ->subject('Please Confirm your Email')
                         ->htmlTemplate('registration/confirmation_signin_email.html.twig')

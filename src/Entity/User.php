@@ -136,7 +136,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
     public function getUserIdentifier(): string
     {
-        return $this->user_email;
+        return $this->user_email ?? '';
     }
 
     public function eraseCredentials(): void

@@ -23,8 +23,8 @@ class RegistrationController extends AbstractController
          readonly EmailVerifier $emailVerifier, 
          ParameterBagInterface $parameterBag
     ) {
-        $this->mailFrom = $parameterBag->has('env(MAIL_FROM)')
-            ? $parameterBag->get('env(MAIL_FROM)')
+        $this->mailFrom = $parameterBag->has('MAIL_FROM')
+            ? $parameterBag->get('MAIL_FROM')
             : 'default@example.com';
     }
 

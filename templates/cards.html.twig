@@ -1,0 +1,175 @@
+<section>
+  <ul class="cards-list">
+    {% set cards = [
+      {
+        title: "Tourism",
+        subtitle: "Discover Florida Beyond the Expected",
+        image: "tourism.webp",
+        counts: "500+", 
+        heading: "Destinations with Beaches & Beyond",
+        location: "in Florida",
+        price: "$4.99",
+        text: "Embrace Florida's famous attractions and local secrets alike.
+                                Start your journey at iconic spots like world-class theme parks
+                                or white-sand beaches, but don't stop there. Venture off the
+                                beaten path to discover a family-run barbecue joint or a quiet
+                                art gallery in a sleepy coastal town. Spend one day zip-lining
+                                through a cypress forest and the next strolling a Cuban market
+                                district alive with music and mouthwatering aromas."
+      },
+      {
+        title: "Festivals",
+        subtitle: "Where Sunshine & Celebrations Meet",
+        image: "festivals.webp",
+        counts: "500+", 
+        heading: "Events & Festivals with Music & Merriment",
+        location: "in Florida",
+        price: "$4.99",
+        text: "Florida loves a good party, and whether you're a lifelong local or a first-time visitor, you're invited to join the fun. By day, you might browse art booths at a sunny street fair or savor local barbecue at a food fest. By night, sway to live bands at a waterfront concert or watch fireworks light up a holiday celebration. From funky small-town fairs to big-city extravaganzas, Florida's events bring music, flavor, and merriment to every corner of the state"
+      },
+      {
+        title: "Food",
+        subtitle: "Explore Hidden Culinary Treasures",
+        image: "food.webp",
+        counts: "500+", 
+        heading: "Food Spots with Global & Local Flavors Across",
+        location: "in Florida",
+        price: "$4.99",
+        text: "Wander freely and stumble upon great restaurants, craft
+                                breweries, and sweet shops loved by locals. Skip the planning
+                                and endless scrolling - just follow your curiosity and appetite.
+                                Whether you're a local or just visiting, you'll find a warm
+                                welcome and a new favorite spot when you least expect it. From
+                                funky food trucks to tucked-away bakeries, Florida is brimming
+                                with hidden delights around every corner."
+      },
+      {
+        title: "Adventure",
+        subtitle: "Unleash Your Adventurous Spirit",
+        image: "adventure.webp",
+        counts: "500+", 
+        heading: "Adventures with Wildlife & Water Wonders",
+        location: "in Florida",
+        price: "$4.99",
+        text: "Trade the ordinary for an encounter with the extraordinary as
+                                you trek, paddle, and roam through diverse landscapes. Glide
+                                silently in a kayak through mangrove tunnels, spotting herons
+                                and maybe a shy manatee. Feel the adrenaline surge as you plunge
+                                into a crystal-clear spring or zip-line over a forest canopy.
+                                From watching alligators on an Everglades airboat tour to
+                                stargazing on a secluded beach, Florida's great outdoors bring
+                                endless wonders to life."
+      },
+      {
+        title: "Culture",
+        subtitle: "Where art and history ignite imagination",
+        image: "culture.webp",
+        counts: "500+", 
+        heading: "Cultural Gems with Art, Music & History",
+        location: "in Florida",
+        price: "$4.99",
+        text: "For those who cherish tradition, spirituality, and creativity, our cultural scene bridges past and present for everyone. Stroll centuries-old streets by day and tour cutting-edge galleries by night. Catch a classic play at the theater or groove to a live jazz show. Step inside sacred spaces - churches, mosques, temples - that tell stories through stained glass, domes, and rituals. Explore museum exhibits that bring ancient history to life, and sample global flavors at a cultural festival. From joining a heritage walk to experiencing a vibrant religious celebration or learning a local craft in a workshop, every moment invites you to discover meaning, connection, and wonder."
+      },
+      {
+        title: "Shopping",
+        subtitle: "Where Trends & Treasures Meet",
+        image: "shopping.webp",
+        counts: "500+", 
+        heading: "Shopping Destinations with Charm & Style",
+        location: "in Florida",
+        price: "$4.99",
+        text: "Trade your everyday shopping routine for a treasure hunt through
+                                Florida's vibrant retail scene. Wander sun-soaked outdoor
+                                markets brimming with local crafts and quirky souvenirs, or get
+                                lost browsing luxury brands in glittering malls. Whether you
+                                live here or you're just visiting, you'll find warm hospitality
+                                and one-of-a-kind finds that turn every shopping trip into an
+                                adventure. From glamorous designer districts and outlet malls to
+                                funky thrift shops and artisan fairs, Florida's shopping scene
+                                offers surprises at every turn."
+      },
+      {
+        title: "For singles",
+        subtitle: "Adventure Awaits, Friends Included",
+        image: "singles.webp",
+        counts: "500+", 
+        heading: "Places & Events with Fun & Friendship",
+        location: "Across Florida",
+        price: "$4.99",
+        text: "Florida delivers thrills by day and good times by night for the
+                                single adventurer. Spend your daylight hours your way – paddle
+                                through turquoise springs, try a surf lesson, or join a guided
+                                Everglades hike, no partner required. After sunset, hit a comedy
+                                club, unwind at a tiki bar, or grab a bite at a food truck
+                                meetup where everyone's a friend you haven't met yet. From beach
+                                volleyball games to singles cruises, every moment proves you
+                                don't need a plus-one for an unforgettable time - unless you're
+                                hoping to meet someone special."
+      },
+      {
+        title: "For couples",
+        subtitle: "Where Every Love Story Shines",
+        image: "couples.webp",
+        counts: "500+", 
+        heading: "Romantic Getaways with Sunsets",
+        location: "in Florida",
+        price: "$4.99",
+        text: "Trade the usual dinner-and-a-movie date for extraordinary
+                                adventures made for two in Florida's wild landscapes. Paddle
+                                side by side in a tandem kayak through hidden mangrove tunnels
+                                at sunrise, catching sight of colorful birds or a gentle manatee
+                                gliding by. Feel your hearts race as you zip-line next to each
+                                other high above a forest canopy or tandem-parasail over
+                                turquoise waters with the ocean breeze on your faces. Cool off
+                                by diving into a crystal-clear spring or snorkeling hand-in-hand
+                                through a vibrant coral reef in the Keys, discovering an
+                                underwater wonderland together."
+      },
+      {
+        title: "For families",
+        subtitle: "Where Magic & Nature Make Memories",
+        image: "family.webp",
+        counts: "500+", 
+        heading: "Family Experiences with Thrills & Smiles",
+        location: "in Florida",
+        price: "$4.99",
+        text: "Trade the everyday routine for unforgettable family escapades
+                                across Florida. Here, it's not unusual to have breakfast with
+                                Mickey Mouse at a theme park and by afternoon be kayaking
+                                through mangrove tunnels or spotting giraffes at a safari park.
+                                Little ones squeal with delight at splash pads and petting zoos,
+                                while teens conquer high-speed roller coasters or try
+                                wakeboarding for the first time. Cap off the day with a sunset
+                                beach picnic or an outdoor movie under the stars. Whether
+                                Florida is home or your holiday destination, every family
+                                adventure here is a memory in the making."
+      }
+    ] %}
+
+    {% for card in cards %}
+      <li class="card">
+        <div class="card-image">
+          <img src="{{ asset('images/' ~ card.image) }}" alt="{{ card.title }}">
+          <h2 class="card-title">
+            {{ card.title }}<span class="hidden">-</span><span class="subtext">{{ card.subtitle }}</span>
+          </h2>
+        </div>
+        <div class="card-content">
+          <h3 class="card-heading">
+            <span>{{ card.counts }}</span> {{card.heading}}
+            <em>{{ card.location }}</em>
+          </h3>
+          <p class="card-text">{{ card.text }}</p>
+          <div class="card-footer">
+            <ul class="card-locations">
+              <li><a href="#">North Florida</a>,</li>
+              <li><a href="#">Central Florida</a>,</li>
+              <li><a href="#">South Florida</a></li>
+            </ul>
+            <span class="card-price">{{ card.price }}</span>
+          </div>
+        </div>
+      </li>
+    {% endfor %}
+  </ul>
+</section>
